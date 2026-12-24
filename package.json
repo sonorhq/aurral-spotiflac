@@ -4,6 +4,7 @@
   "description": "Aurral download-source plugin that fetches through a Mornye (SpotiFLAC) server.",
   "license": "GPL-3.0-or-later",
   "type": "module",
+  "packageManager": "pnpm@12.21.0",
   "engines": {
     "node": ">=20"
   },
