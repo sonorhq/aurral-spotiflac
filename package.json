@@ -1,0 +1,13 @@
+{
+  "name": "aurral-spotiflac",
+  "version": "0.1.0",
+  "description": "Aurral download-source plugin that fetches through a Mornye (SpotiFLAC) server.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

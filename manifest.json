@@ -1,0 +1,76 @@
+{
+  "id": "spotiflac",
+  "name": "Spotiflac",
+  "version": "0.1.0",
+  "api": 1,
+  "description": "Downloads lossless tracks and albums through a Mornye (SpotiFLAC) server, then hands the files to Aurral.",
+  "repository": "https://github.com/sonorhq/aurral-spotiflac",
+  "uses": ["Your Mornye (SpotiFLAC) server", "Aurral quality profile (admin API)"],
+  "settings": [
+    {
+      "key": "url",
+      "label": "Mornye URL",
+      "type": "text",
+      "required": true,
+      "default": "http://spotiflac:8000",
+      "help": "The Mornye server. Inside Docker, use its service name, like http://spotiflac:8000."
+    },
+    {
+      "key": "token",
+      "label": "Web token",
+      "type": "password",
+      "help": "Only if Mornye runs with MORNYE_WEB_TOKEN. Leave empty otherwise."
+    },
+    {
+      "key": "downloadFolder",
+      "label": "Download folder",
+      "type": "text",
+      "required": true,
+      "help": "An absolute path that is the same inside Aurral and Mornye. Must not be inside the Aurral library folder."
+    },
+    {
+      "key": "quality",
+      "label": "Quality",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Follow the Aurral quality profile" },
+        { "value": "LOSSLESS", "label": "FLAC standard" },
+        { "value": "HI_RES_LOSSLESS", "label": "FLAC hi-res" }
+      ],
+      "help": "Mornye serves lossless only. Auto needs admin access and falls back to FLAC standard."
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "type": "text",
+      "help": "Optional. Comma-separated Mornye extension ids to try, in order. Empty uses Mornye's default."
+    },
+    {
+      "key": "timeoutSeconds",
+      "label": "Timeout per track (seconds)",
+      "type": "number",
+      "default": 600,
+      "min": 60,
+      "max": 3600,
+      "help": "An album's timeout is this times its track count."
+    },
+    {
+      "key": "maxConcurrent",
+      "label": "Parallel downloads",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "help": "How many downloads Mornye runs at once."
+    }
+  ],
+  "test": true,
+  "downloadSource": {
+    "tracks": true,
+    "albums": true,
+    "upgrades": true,
+    "input": { "label": "Search text", "placeholder": "Artist and title" }
+  },
+  "apiAccess": true
+}
