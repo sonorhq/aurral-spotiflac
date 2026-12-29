@@ -9,7 +9,7 @@ Mornye serves lossless only: FLAC, never lossy formats.
 - Aurral 3.5.x, or a later version that accepts plugin API 1.
 - A reachable Mornye server, with at least one installed provider. It needs no streaming account of its own.
 - A folder that is mounted at the same absolute path in Aurral and in Mornye. Mornye writes there and Aurral reads from it.
-- Node.js 20 or newer for the tests. The plugin itself has no dependencies.
+- Node.js 24 or newer for the tests. The plugin itself has no dependencies.
 
 ## Install
 
@@ -92,7 +92,7 @@ A failure is reported to Aurral as an error. Aurral then tries its next candidat
 ## Tests
 
 ```sh
-npm test
+pnpm test
 ```
 
 The tests use `node --test`, a stubbed `fetch` (the fake Mornye lives in `fixtures/`) and temporary folders. They need no running Mornye or Aurral.
